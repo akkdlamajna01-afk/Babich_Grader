@@ -1745,6 +1745,45 @@
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
     }
+  
+    /* ================= ПРОСТОЙ ТЕКСТ РЕДКОСТИ В УГЛУ КАРТИНКИ ================= */
+    .rarity-tag {
+      position: absolute;
+      top: 7px;
+      left: 7px;
+      z-index: 3;
+      font-size: 9px;
+      font-weight: 900;
+      letter-spacing: 0.4px;
+      text-transform: uppercase;
+      line-height: 1.1;
+      pointer-events: none;
+      max-width: calc(100% - 42px);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.98), 0 0 8px rgba(0, 0, 0, 0.9);
+    }
+    .rarity-tag-slot {
+      top: 5px;
+      left: 5px;
+      font-size: 8px;
+      max-width: calc(100% - 34px);
+    }
+    .rtag-common { color: #cbd5e1; }
+    .rtag-rare { color: #d8b4fe; }
+    .rtag-legendary { color: #fde047; }
+    .rtag-mythic { color: #fca5a5; }
+    .rtag-godly { color: #f0abfc; }
+    .rtag-auction { color: #86efac; }
+
+    .no-target-label {
+      color: #fca5a5 !important;
+      border-color: rgba(248, 113, 113, 0.65) !important;
+      background: rgba(127, 29, 29, 0.72) !important;
+      letter-spacing: 0.3px;
+    }
+
   </style>
 </head>
 <body>
@@ -1768,7 +1807,7 @@
           <div class="card-head">
             <span class="card-title">Апгрейдер</span>
             <div class="head-badges">
-              <span class="badge badge-green" id="spins15-boost-badge" style="display:none;">+1.5% (8)</span>
+              <span class="badge badge-green" id="spins15-boost-badge" style="display:none;">+5% (8)</span>
               <span class="badge badge-yellow" id="boost-active-badge" style="display:none;">2X 15:00</span>
               <span class="badge" id="mult-badge">x2.0</span>
             </div>
@@ -1807,6 +1846,7 @@
           <div class="slots">
             <div class="slot theme-grey" id="slot-mine-card" data-act="mine-slot">
               <img class="slot-bg-img" id="slot-mine-bg" style="display:none;" alt="" decoding="async" />
+              <span class="rarity-tag rarity-tag-slot" id="slot-mine-rarity" style="display:none;"></span>
               <button class="slot-clear-btn" id="clear-mine-btn" style="display:none;" data-act="clear-mine" title="Убрать из МОЕ" aria-label="Убрать из МОЕ">✕</button>
               <div class="slot-scrim">
                 <div class="slot-top">МОЕ</div>
@@ -1820,6 +1860,7 @@
 
             <div class="slot theme-grey" id="slot-wish-card" data-act="wish-slot">
               <img class="slot-bg-img" id="slot-wish-bg" style="display:none;" alt="" decoding="async" />
+              <span class="rarity-tag rarity-tag-slot" id="slot-wish-rarity" style="display:none;"></span>
               <button class="slot-clear-btn" id="clear-wish-btn" style="display:none;" data-act="clear-wish" title="Убрать цель" aria-label="Убрать цель">✕</button>
               <div class="slot-scrim">
                 <div class="slot-top" id="slot-wish-top">ЦЕЛЬ</div>
@@ -1880,11 +1921,11 @@
 
           <div class="shop-offer-gp green-accent">
             <div class="shop-offer-top">
-              <div class="shop-offer-title-gp">+1.5% к шансам на 8 круток</div>
+              <div class="shop-offer-title-gp">+5% к шансам на 8 круток</div>
               <span class="badge badge-gp">1 400</span>
             </div>
             <div class="shop-offer-desc-gp">
-              Добавляет +1.5% ко всем шансам на колесе на следующие 8 круток (покупки суммируются).
+              Добавляет +5% ко всем шансам на колесе на следующие 8 круток (покупки суммируются).
             </div>
             <div class="shop-offer-status-gp" id="eight-spins-boost-status">Осталось круток: 0</div>
             <button class="btn-gp-buy" id="btn-buy-eight-spins" data-act="buy-eight">КУПИТЬ ЗА 1 400 А-БИЧЕЙ</button>
@@ -2167,7 +2208,7 @@
       'AHLELELE': 2,
       'BYBICH': 2,
       'TRAPECIA': { babichId: 'b_trapecia' },
-      'APOCALYPSISE': { babichId: 'b_apoc' }
+      'АПОКАЛИПСИС': { babichId: 'b_apoc' }
     };
 
     /* ---------- бабичи ---------- */
@@ -2190,11 +2231,13 @@
       { id: 'b_3', name: 'Бибич', val: 12, img: 'babiich.jpg' },
       { id: 'b_25', name: 'бубич', val: 13, img: 'babich6.jpg' },
       { id: 'b_4', name: 'Бибач', val: 16, img: 'babich8.jpg' },
+      { id: 'b_60', name: 'Буберчик', val: 17, img: 'buberchik.jpg' },
       { id: 'b_5', name: 'Квадрат', val: 19, img: 'KVADRAT.jpg', square: true },
       { id: 'b_6', name: 'Квадрачлен', val: 20, img: 'SIDITBABICH.jpg' },
       { id: 'b_7', name: 'Квадратлон', val: 24, img: 'GRABABICH.jpg' },
       { id: 'b_8', name: 'Бабичтрон', val: 26, img: 'INFBabich.jpg' },
       { id: 'b_50', name: 'Клоун бабич', val: 27, img: 'Clown.jpg' },
+      { id: 'b_61', name: 'Костонк', val: 29, img: 'kostonk.jpg' },
       { id: 'b_9', name: 'МегаБАБИЧ', val: 30, img: 'AuraPurple.jpg' },
       { id: 'b_41', name: 'Бубенчик', val: 32, img: 'babush.jpg' },
       { id: 'b_10', name: 'Грабабич', val: 34, img: 'GRABABICH.jpg' },
@@ -2204,8 +2247,10 @@
       { id: 'b_51', name: 'Бандана Бабич', val: 44, img: 'BandanaBabich.jpg' },
       { id: 'b_14', name: 'БАБИЧ БАРАБАН', val: 46, img: 'BARABANBABICH.jpg' },
       { id: 'b_33', name: 'Гроза Бабичей', val: 46, img: 'laserbabich.jpg' },
+      { id: 'b_62', name: 'Грибабович', val: 47, img: 'gribabovich.jpg' },
       { id: 'b_15', name: 'ГРИНЕВИЧ', val: 50, img: 'SUgrenevich.jpg' },
       { id: 'b_26', name: 'бубичненко', val: 50, img: 'OGO.jpg' },
+      { id: 'b_63', name: 'Старый бабич', val: 51, img: 'stary_babich.jpg' },
       { id: 'b_16', name: 'АЛЛАХ БАБИЧ', val: 52, img: 'HallahBabich.jpg' },
       { id: 'b_30', name: 'Бабич тянка', val: 54, img: 'BabichTyanka.jpg' },
       { id: 'b_52', name: 'ЖЫРОВОЙ бабич', val: 55, img: 'SHIR.jpg' },
@@ -2216,10 +2261,12 @@
       { id: 'b_46', name: 'STILL LIFE Бабич', val: 66, img: 'STILLLIFE.jpg' },
       { id: 'b_18', name: '67Бабич', val: 67, img: '67babich.jpg' },
       { id: 'b_29', name: 'Бабич хуесос', val: 67, img: 'BABECHAKN.jpg' },
+      { id: 'b_64', name: 'Skibidi Babich', val: 68, img: 'skibidi_babich.jpg' },
       { id: 'b_53', name: 'Патапим Бабич', val: 69, img: 'Patapim.jpg' },
       { id: 'b_35', name: 'Бабучка', val: 74, img: 'babkababich.jpg' },
       { id: 'b_19', name: 'квадриллион', val: 75, img: 'light_babich.jpg' },
       { id: 'b_58', name: 'Бражник', val: 77, img: 'Brashnik.jpg' },
+      { id: 'b_65', name: 'Потужный Бабич', val: 79, img: 'potuzhny_babich.jpg' },
       { id: 'b_20', name: 'ультрабабич', val: 80, img: 'OGO.jpg' },
       { id: 'b_36', name: 'Бабник', val: 84, img: 'AuraPurple.jpg' },
       { id: 'b_54', name: 'АУРА Бабич', val: 88, img: 'AURABabich.jpg' },
@@ -2228,6 +2275,8 @@
       { id: 'b_28', name: 'Фуфел Бабич', val: 95, img: 'BABECHAKN.jpg' },
       { id: 'b_22', name: 'TRUE BABICH', val: 100, img: 'TRUEBABICH.jpg' },
       { id: 'b_59', name: 'СУПЕР СОБАКА', val: 102, img: 'SUPERSOBAKA.jpg' },
+      { id: 'b_66', name: 'БаоБабич', val: 103, img: 'baobabich.jpg' },
+      { id: 'b_67', name: 'КВИДРИК', val: 109, img: 'kvidrik.jpg' },
       { id: 'b_37', name: 'Грибабник', val: 111, img: 'supergrenevich.jpg' },
       { id: 'b_44', name: 'Эгьр', val: 117, img: 'light_babich.jpg', theme: 'blue' },
       { id: 'b_27', name: 'Бабич Прайм', val: 134, img: 'primebabich.jpg', theme: 'green' },
@@ -2235,16 +2284,29 @@
       { id: 'b_31', name: 'МГЕ бабич', val: 150, img: 'MGEBABICH.jpg' },
       { id: 'b_45', name: 'бабичниииииик', val: 165, img: 'primebabich.jpg', theme: 'green' },
       { id: 'b_39', name: 'ГРАБАТРОН', val: 175, img: 'GRABATRON.jpg' },
+      { id: 'b_68', name: 'Эгор Бабич', val: 189, img: 'egor_babich.jpg' },
       { id: 'b_34', name: 'Бабичанос', val: 195, img: 'Babichanos.jpg' },
+      { id: 'b_69', name: 'Адский Бабич', val: 199, img: 'adsky_babich.jpg', theme: 'red' },
+      { id: 'b_70', name: 'Райский Бабич', val: 204, img: 'raysky_babich.jpg', theme: 'blue' },
       { id: 'b_56', name: 'Хоумлендер Бабич', val: 235, img: 'houmlander.jpg', theme: 'blue' },
       { id: 'b_32', name: 'HIJNIAK', val: 240, img: 'HIJNIAK.jpg', theme: 'red' },
-      { id: 'b_48', name: 'БОГ МОЛНИЙ БАБИЧ', val: 250, img: 'GODLIGHTBABICH.jpg', theme: 'red' },
+      { id: 'b_48', name: 'БОГ МОЛНИЙ БАБИЧ', val: 250, img: 'bog_molnii_babich.jpg', theme: 'red' },
       { id: 'b_apoc', name: 'Переживший Бабич', val: 250, img: 'APOC.jpg', theme: 'red', codeOnly: true, codeLabel: 'ТОЛЬКО ПО КОДУ' },
       { id: 'b_42', name: 'Буберчик', val: 255, img: 'babichNULL.jpg', theme: 'red' },
       { id: 'b_43', name: 'граберчик', val: 270, img: 'GRABATRON.jpg', theme: 'burgundy' },
+      { id: 'b_71', name: 'Мистический Бабич', val: 279, img: 'mistichesky_babich.jpg', theme: 'purple' },
       { id: 'b_40', name: 'AHLELELE BABICHNAS', val: 300, img: 'AHLELELEBABICHNAS.jpg', theme: 'burgundy' },
+      { id: 'b_72', name: 'Квадратный Бабунчик', val: 313, img: 'kvadratny_babunchik.jpg', square: true },
+      { id: 'b_73', name: 'Эгипетский Бабич', val: 324, img: 'egipetsky_babich.jpg', theme: 'gold' },
       { id: 'b_49', name: 'TITAN Babich', val: 375, img: 'BabichTITAN.jpg', theme: 'burgundy' },
-      { id: 'b_godlight', name: 'GODINSTBABICH', val: 420, img: 'GODINSTBABICH.jpg', theme: 'gold' }
+      { id: 'b_74', name: 'СамоКвадрат', val: 400, img: 'samokvadrat.jpg', square: true, theme: 'gold' },
+      { id: 'b_godlight', name: 'GODLIGHTBABICH', val: 420, img: 'GODLIGHTBABICH.jpg', theme: 'gold' },
+      { id: 'b_75', name: 'HEADLESS BABICH', val: 550, img: 'headless_babich.jpg', theme: 'burgundy' },
+      { id: 'b_76', name: 'Капитан Бабич', val: 615, img: 'kapitan_babich.jpg', theme: 'blue' },
+      { id: 'b_kratos', name: 'КРАТОС БАБИЧА', val: 624, img: 'kratos_babicha.jpg', theme: 'red' },
+      { id: 'b_77', name: 'Планетарный Бабич', val: 750, img: 'planetarny_babich.jpg', theme: 'purple' },
+      { id: 'b_78', name: 'Мультиверс Бабичей', val: 1000, img: 'multivers_babichey.jpg', theme: 'burgundy' },
+      { id: 'b_godden', name: 'The Godden Babich', val: 4000, img: 'the_godden_babich.jpg', theme: 'gold' }
     ];
 
     const BABICH_LIST = RAW_BABICH_LIST
@@ -2254,11 +2316,83 @@
     const AUCTION_ONLY_LIST = [
       { id: 'auc_gazan', name: 'ГАЗАН', val: 16000, img: 'GAZAN.jpg', theme: 'green', auctionOnly: true },
       { id: 'auc_fake_brashnik', name: 'Fake БРАЖНИК', val: 17500, img: 'FAKEbrashnik.jpg', theme: 'blue', auctionOnly: true },
+      { id: 'auc_pregnant_babich', name: 'Беременный Бабич', val: 21300, img: 'beremenny_babich.jpg', theme: 'burgundy', auctionOnly: true },
       { id: 'auc_dum_babich', name: 'ДУМ БАБИЧ', val: 22800, img: 'DUMBABICH.jpg', theme: 'burgundy', auctionOnly: true },
       { id: 'auc_epstein', name: 'Бабич Эпштейн', val: 24600, img: 'EpsteinBabich.jpg', theme: 'red', auctionOnly: true }
     ];
 
     const ALL_BABICH_MAP = new Map([...BABICH_LIST, ...AUCTION_ONLY_LIST].map((x) => [x.id, x]));
+
+    /* ---------- редкости и правила шансов на ГОДЛИ ---------- */
+    function getRarityInfo(def) {
+      if (!def) return null;
+      if (def.auctionOnly) {
+        return { key: 'auction', rank: 99, label: 'Аукционный', cls: 'rtag-auction' };
+      }
+      const v = Number(def.val) || 0;
+      if (v >= 4000) {
+        return { key: 'godly', rank: 5, label: 'Годзи', cls: 'rtag-godly' };
+      }
+      if (v >= 255) {
+        return { key: 'mythic', rank: 4, label: 'Мифический', cls: 'rtag-mythic' };
+      }
+      if (v >= 68) {
+        return { key: 'legendary', rank: 3, label: 'Легендарный', cls: 'rtag-legendary' };
+      }
+      if (v >= 37) {
+        return { key: 'rare', rank: 2, label: 'Редкий', cls: 'rtag-rare' };
+      }
+      return { key: 'common', rank: 1, label: 'Обычный', cls: 'rtag-common' };
+    }
+
+    const rarityBadgeHtml = (def, extraCls) => {
+      const r = getRarityInfo(def);
+      if (!r) return '';
+      return '<span class="rarity-tag ' + r.cls + (extraCls ? ' ' + extraCls : '') + '">' + esc(r.label) + '</span>';
+    };
+
+    function setRarityBadge(el, def) {
+      if (!el) return;
+      const r = getRarityInfo(def);
+      if (!r) {
+        if (el.dataset.rcls) { el.classList.remove(el.dataset.rcls); el.dataset.rcls = ''; }
+        setDisplay(el, 'none');
+        return;
+      }
+      if (el.dataset.rcls !== r.cls) {
+        if (el.dataset.rcls) el.classList.remove(el.dataset.rcls);
+        el.classList.add(r.cls);
+        el.dataset.rcls = r.cls;
+      }
+      setText(el, r.label);
+      setDisplay(el, 'inline-block');
+    }
+
+    function getMythicToGodlyBaseChance(mine, wish) {
+      if (!mine || !wish) return null;
+      const rMine = getRarityInfo(mine);
+      const rWish = getRarityInfo(wish);
+      if (!rMine || !rWish) return null;
+      if (rMine.key === 'mythic' && rWish.key === 'godly') {
+        return Number(mine.val) >= 1000 ? 30.0 : 15.0;
+      }
+      return null;
+    }
+
+    function isPresetImpossibleForPair(mine, wish) {
+      if (!mine || !wish) return false;
+      const rMine = getRarityInfo(mine);
+      const rWish = getRarityInfo(wish);
+      const isM2G = Boolean(rMine && rWish && rMine.key === 'mythic' && rWish.key === 'godly');
+      if (state.selectionMode === 'chance' && num(state.baseChance, 0) >= 75) {
+        return isM2G || (Number(wish.val) > Number(mine.val) * 2);
+      }
+      if (state.selectionMode === 'mult' && num(state.activeMult, 0) <= 2) {
+        return isM2G && Number(wish.val) >= Number(mine.val) * 4;
+      }
+      return false;
+    }
+
 
     /* ---------- константы баланса ---------- */
     const SPEED_STEPS = [
@@ -2273,7 +2407,7 @@
     const MIN_CHANCE = 4.5;
     const MAX_BOOST_CLICKS = 6;
     const EIGHT_SPINS_BOOST_PRICE = 1400;
-    const EIGHT_SPINS_BOOST_STEP = 1.5;
+    const EIGHT_SPINS_BOOST_STEP = 5;
     const EIGHT_SPINS_BOOST_COUNT = 8;
     const CHANCE_BOOST_PRICE = 7500;
     const CHANCE_BOOST_MS = 15 * 60 * 1000;
@@ -2563,8 +2697,8 @@
       bal: $('bal'), toast: $('toast'), stage: $('wheel-stage'), rotator: $('arrow-rotator'),
       chance: $('chance-value'), mult: $('mult-badge'), boostBadge: $('boost-active-badge'), spinsBadge: $('spins15-boost-badge'),
       turbo: $('btn-turbo'), btnUpgrade: $('btn-upgrade'), btnBoost: $('btn-boost-dock'),
-      mineCard: $('slot-mine-card'), mineBg: $('slot-mine-bg'), mineTitle: $('slot-mine-title'), mineVal: $('slot-mine-val'), mineHint: $('slot-mine-hint'), clearMine: $('clear-mine-btn'),
-      wishCard: $('slot-wish-card'), wishBg: $('slot-wish-bg'), wishTop: $('slot-wish-top'), wishTitle: $('slot-wish-title'), wishVal: $('slot-wish-val'), wishHint: $('slot-wish-hint'), clearWish: $('clear-wish-btn'),
+      mineCard: $('slot-mine-card'), mineBg: $('slot-mine-bg'), mineRarity: $('slot-mine-rarity'), mineTitle: $('slot-mine-title'), mineVal: $('slot-mine-val'), mineHint: $('slot-mine-hint'), clearMine: $('clear-mine-btn'),
+      wishCard: $('slot-wish-card'), wishBg: $('slot-wish-bg'), wishRarity: $('slot-wish-rarity'), wishTop: $('slot-wish-top'), wishTitle: $('slot-wish-title'), wishVal: $('slot-wish-val'), wishHint: $('slot-wish-hint'), clearWish: $('clear-wish-btn'),
       subMineBox: $('sub-mine-box'), subWishBox: $('sub-wish-box'), subShopBox: $('sub-shop-box'),
       auctionGrid: $('auction-grid'), auctionTimer: $('auction-timer-badge'),
       eightStatus: $('eight-spins-boost-status'), eightBtn: $('btn-buy-eight-spins'),
@@ -2719,6 +2853,8 @@
     }
 
     function getBaseChance(mine, wish) {
+      const m2gChance = getMythicToGodlyBaseChance(mine, wish);
+      if (m2gChance != null) return m2gChance;
       const ratio = (mine && wish && mine.val > 0) ? (wish.val / mine.val) : null;
 
       if (state.selectionMode === 'chance') {
@@ -2747,7 +2883,14 @@
       const mineItem = findInv(state.selectedInvUid);
       const mine = mineItem ? defOf(mineItem) : null;
       const wish = ALL_BABICH_MAP.get(state.selectedWishId) || null;
+      if (isPresetImpossibleForPair(mine, wish)) return 0;
+      const m2gChance = getMythicToGodlyBaseChance(mine, wish);
       let total = getBaseChance(mine, wish) + state.boostCoinsUsed * getBoostStepPercent(wish);
+      if (m2gChance != null) {
+        if (state.eightSpinsLeft > 0) total += EIGHT_SPINS_BOOST_STEP;
+        if (isChanceBoostActive()) total *= 2;
+        return round1(clamp(total, MIN_CHANCE, getChanceCap()));
+      }
       if (state.eightSpinsLeft > 0) total += EIGHT_SPINS_BOOST_STEP;
       if (isChanceBoostActive()) total *= 2;
       if (!Number.isFinite(total)) total = 48;
@@ -2848,6 +2991,7 @@
 
       applyTheme(els.mineCard, mine);
       setSlotImg(els.mineBg, mine);
+      setRarityBadge(els.mineRarity, mine);
       setDisplay(els.clearMine, mine ? 'grid' : 'none');
       setText(els.mineTitle, mine ? mine.name : 'Не выбрано');
       setText(els.mineVal, (mine ? fmt(mine.val) : '0') + ' А-БИЧЕЙ');
@@ -2855,11 +2999,21 @@
 
       applyTheme(els.wishCard, wish);
       setSlotImg(els.wishBg, wish);
+      setRarityBadge(els.wishRarity, wish);
       setDisplay(els.clearWish, wish ? 'grid' : 'none');
+      const noTargetSpin = isPresetImpossibleForPair(mine, wish);
       setText(els.wishTop, mine ? 'ЖЕЛАЕМОЕ' : 'ЦЕЛЬ');
-      setText(els.wishTitle, wish ? wish.name : 'Не выбрано');
-      setText(els.wishVal, (wish ? fmt(wish.val) : '0') + ' А-БИЧЕЙ');
-      setText(els.wishHint, wish ? 'Нажми чтобы убрать' : 'Вкладка ЦЕЛЬ');
+      if (noTargetSpin) {
+        setText(els.wishTitle, 'НЕ НА ЧЕГО КРУТИТЬ');
+        els.wishTitle.classList.add('no-target-label');
+        setText(els.wishVal, '0% ШАНС');
+        setText(els.wishHint, wish ? (wish.name + ' · ' + fmt(wish.val)) : 'Смени пресет или цель');
+      } else {
+        els.wishTitle.classList.remove('no-target-label');
+        setText(els.wishTitle, wish ? wish.name : 'Не выбрано');
+        setText(els.wishVal, (wish ? fmt(wish.val) : '0') + ' А-БИЧЕЙ');
+        setText(els.wishHint, wish ? 'Нажми чтобы убрать' : 'Вкладка ЦЕЛЬ');
+      }
     }
 
     let visualChance = 48;
@@ -2913,7 +3067,7 @@
       }
       if (state.eightSpinsLeft > 0) {
         setDisplay(els.spinsBadge, 'inline-block');
-        setText(els.spinsBadge, '+1.5% (' + state.eightSpinsLeft + ')');
+        setText(els.spinsBadge, '+5% (' + state.eightSpinsLeft + ')');
       } else {
         setDisplay(els.spinsBadge, 'none');
       }
@@ -2947,7 +3101,7 @@
 
     /* ---------- каталоги (подвкладки) ---------- */
     function tileHtml(def, attrs, topExtra, btnHtml) {
-      return '<div class="babich-tile ' + themeClass(def) + '" ' + attrs + '>' + imgTag(def) + topExtra +
+      return '<div class="babich-tile ' + themeClass(def) + '" ' + attrs + '>' + imgTag(def) + rarityBadgeHtml(def) + topExtra +
         '<div class="babich-tile-overlay"><div class="babich-tile-name">' + esc(def.name) + '</div>' +
         '<div class="babich-tile-price">' + fmt(def.val) + ' А-БИЧЕЙ</div>' + btnHtml + '</div></div>';
     }
@@ -3060,7 +3214,7 @@
 
     function renderShopBoosts() {
       const left = state.eightSpinsLeft;
-      setText(els.eightStatus, left > 0 ? 'АКТИВНО: +1.5% на ещё ' + left + ' круток' : 'Не активно (0 круток)');
+      setText(els.eightStatus, left > 0 ? 'АКТИВНО: +5% на ещё ' + left + ' круток' : 'Не активно (0 круток)');
       setText(els.eightBtn, left > 0
         ? 'ДОБАВИТЬ ЕЩЁ 8 КРУТОК ЗА ' + fmt(EIGHT_SPINS_BOOST_PRICE)
         : 'КУПИТЬ ЗА ' + fmt(EIGHT_SPINS_BOOST_PRICE) + ' А-БИЧЕЙ');
@@ -3520,7 +3674,7 @@
       state.eightSpinsLeft += EIGHT_SPINS_BOOST_COUNT;
       state.xp += 50;
       sndWin(); spawnSparkles();
-      toast('+1.5% к шансам на 8 круток! (осталось: ' + state.eightSpinsLeft + ')');
+      toast('+5% к шансам на 8 круток! (осталось: ' + state.eightSpinsLeft + ')');
       commit('shop', 'chance');
     }
     function buyChanceBoost() {
@@ -3808,6 +3962,11 @@
       const wish = ALL_BABICH_MAP.get(state.selectedWishId);
       if (!wish) { sndLose(); toast('Выбери цель во вкладке ЦЕЛЬ'); return; }
       const mineDef = defOf(mine);
+      if (isPresetImpossibleForPair(mineDef, wish)) {
+        sndLose();
+        toast('НЕ НА ЧЕГО КРУТИТЬ — смени цель или пресет');
+        return;
+      }
       const eff = computeEffectiveChance();
 
       if (arcRaf) { cancelAnimationFrame(arcRaf); arcRaf = 0; }
